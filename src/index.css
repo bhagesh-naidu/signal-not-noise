@@ -1,0 +1,5 @@
+@import 'tailwindcss';
+:root{font-family:Inter,system-ui,sans-serif} body{margin:0;background:#07111f;color:#eef6ff} .calm *{animation:none!important;transition:none!important} .high-contrast{background:#000!important;color:#fff!important} .high-contrast section,.high-contrast article{background:#000!important;border-color:#fff!important;color:#fff!important} :focus-visible{outline:3px solid #fbbf24;outline-offset:2px}.breathing-circle{width:96px;height:96px;margin:0 auto;border-radius:9999px;background:radial-gradient(circle,#67e8f9,#0e7490);animation:breathe 10s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.75);opacity:.7}40%{transform:scale(1.1);opacity:1}}
+.calm .breathing-circle{animation:none}
+@media (prefers-reduced-motion:reduce){.breathing-circle{animation:none}}

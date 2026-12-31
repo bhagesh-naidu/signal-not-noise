@@ -1,0 +1,1 @@
+import {describe,it,expect} from 'vitest';import {sortAlerts,aqiLabel,mockAlerts} from './alerts';describe('alerts',()=>{it('sorts high first',()=>expect(sortAlerts(mockAlerts)[0].severity).toBe('high'));it('labels aqi',()=>expect(aqiLabel(118)).toContain('sensitive'))})
