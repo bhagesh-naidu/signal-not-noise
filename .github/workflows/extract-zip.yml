@@ -23,14 +23,13 @@ jobs:
                   rel = n[len(strip)+1:] if strip and n.startswith(strip + '/') else n
                   if not rel or rel.startswith('.git/') or '/.git/' in rel:
                       continue
+                  if rel.startswith('.github/workflows/'):
+                      rel = pathlib.Path(rel).name + '.txt'
                   dest = root / rel
                   dest.parent.mkdir(parents=True, exist_ok=True)
                   with z.open(n) as src, open(dest, 'wb') as out:
                       shutil.copyfileobj(src, out)
           os.remove('signal-not-noise.zip')
-          wf = root / '.github/workflows/extract-zip.yml'
-          if wf.exists():
-              wf.unlink()
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
